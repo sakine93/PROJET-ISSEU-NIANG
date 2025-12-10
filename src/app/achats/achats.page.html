@@ -1,0 +1,72 @@
+
+<ion-header class="ion-no-border">
+	<ion-toolbar>
+	
+    
+
+	
+	</ion-toolbar>
+
+	<ion-item lines="none">
+
+		<ion-avatar slot="start">
+		
+    </ion-avatar>
+			<ion-label>
+			
+				<h3 *ngIf="totalachats>0"  style="font-weight: bold;margin-left: 5%;margin-top: 12px;font-size: 13pt;background-color: blanchedalmond;border-radius: 5px;text-align: center;"> {{totalachats}} FCFA</h3>
+        <ion-item  style="display: none;">
+          <ion-label position="floating" >  </ion-label>
+          <ion-input [(ngModel)]="codeacces"></ion-input>
+        </ion-item>
+			</ion-label>
+
+	</ion-item>
+
+</ion-header>
+
+<ion-content>
+  
+
+
+   <ion-refresher slot="fixed" (ionRefresh)="doRefresh($event)">
+    <ion-refresher-content
+      pullingIcon="arrow-dropdown"
+      pullingText="Pull to refresh"
+      refreshingSpinner="circles"
+      refreshingText="Refreshing...">
+    </ion-refresher-content>
+  </ion-refresher>
+
+  <ion-list>
+    <h3 style="text-align: center;">Choisir titre a acheter</h3>
+    <ion-item  *ngFor="let achat of achats">
+      <ion-avatar slot="start">
+        <ion-icon name="add-circle" size="large" style="color: red;"></ion-icon>
+      </ion-avatar>
+      
+      <ion-label  (click)="insertachats(achat.name_titre)"  >
+        <h1 [(ngModel)]="name_titre">{{achat.name_titre}}</h1>
+        <h2>Titre : {{achat.reference}}</h2>
+      </ion-label>
+    </ion-item>
+  </ion-list>
+
+ 
+ 
+</ion-content>
+<ion-footer class="footer">
+  
+  <ion-grid>
+    <ion-row>
+  
+    <ion-col style="text-align: center"><ion-button (click)="terminer()" expand="block" shape="round" color="primary"><ion-icon name="clipboard"> </ion-icon> Mes achat </ion-button></ion-col>
+    <ion-col style="text-align: center"><ion-button (click)="annuler()" expand="block" shape="round" color="danger"><ion-icon name="close"> </ion-icon> Annuler </ion-button></ion-col>
+   
+    </ion-row>
+  </ion-grid>
+  
+</ion-footer>
+
+
+
